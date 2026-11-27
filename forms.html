@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário | The Last Of Us</title>
+    <link rel="icon" type="image/x-icon" href="/img/logo-firefly.png">
+
+    <!-- Bootstrap CSS-->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <!-- CSS Geral-->
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/index.css">
+
+    <style>
+        div label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: white;
+        }
+
+        input {
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-sm" data-bs-theme="dark">
+            <div class="container-fluid">
+                <a class="navbar-brand pressgothic" href="index.html" style="font-size: xx-large;">THE LAST OF US
+                    WEBSITE</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navegacao"
+                    aria-controls="navegacao" aria-expanded="false">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navegacao">
+                    <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+                        <li class="nav-item dropdown"> <a class="nav-link dropdown-toggle" href="#"
+                                data-bs-toggle="dropdown" aria-expanded="false">Personagens</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="index.html#personagens">Personagens</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="joel.html">Joel</a></li>
+                                <li><a class="dropdown-item" href="ellie.html">Ellie</a></li>
+                                <li><a class="dropdown-item" href="abby.html">Abby</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"> <a class="nav-link" href="jogos.html">Jogos</a></li>
+                        <li class="nav-item"> <a class="nav-link" href="gameplay.html">Gameplay</a></li>
+                        <li class="nav-item"> <a class="nav-link" href="processocriativo.html">Processo Criativo</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="px-4 py-5 mb-2 text-center">
+            <section>
+                <h1 class="display-4 pressgothic">Receba notícias!</h1>
+                <div class="col-lg-6 mx-auto">
+                    <p class="lead mb-4">Preencha o formulário para receber notícias sobre a franquia e atualizações no
+                        site!</p>
+                </div>
+            </section>
+        </div>
+
+        <div class="container my-2 px-4">
+            <form action="dados.html" method="get">
+                <section class="p-4">
+                    <h2 class="display-5 pressgothic">Formulário</h2>
+                    <div>
+                        <label for="nome">Nome completo:</label>
+                        <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div>
+                        <label for="apelido">Apelido:</label>
+                        <input type="text" id="apelido" name="apelido" placeholder="Digite seu apelido" required>
+                    </div>
+
+                    <div>
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email" placeholder="exemplo@email.com" required>
+                    </div>
+
+                    <div>
+                        <label for="fone">Telefone:</label>
+                        <input type="tel" id="fone" name="telefone" placeholder="(00) 00000-0000" maxlength="11">
+                    </div>
+                </section>
+                <section class="p-4">
+                    <h2 class="display-5 pressgothic">Dados para pesquisas de acessantes</h2>
+
+                    <div class="py-2">
+                        <label for=" nascimento">Data de nascimento:</label>
+                        <input type="date" id="nascimento" name="nascimento">
+                    </div>
+
+                    <div class="py-2">
+                        <fieldset>
+                            <legend>Quais jogos você já jogou?:</legend>
+                            <input type="checkbox" id="jog1" name="jogo1" value="tlou1" style="width:10%;">
+                            <label for="jog1" style="width:80%;display: inline-block;">The Last Of Us Part I</label>
+                            <input type="checkbox" id="jog2" name="jogo2" value="tlou2" style="width:10%;">
+                            <label for="jog2" style="width:80%;display: inline-block;">The Last Of Us Part II</label>
+                            <input type="checkbox" id="dlc" name="jogodlc" value="dlclb" style="width:10%;">
+                            <label for="dlc" style="width:80%;display: inline-block;">DLC: Left Behind</label>
+                        </fieldset>
+                    </div>
+
+                    <div class="py-2">
+                        <fieldset>
+                            <legend>O que você mais gosta na franquia?:</legend>
+                            <input list="gostos" name="coisafavorita" placeholder="Digite ou selecione...">
+                            <datalist id="gostos">
+                                <option value="Inimigos">
+                                <option value="Personagens">
+                                <option value="Jogabilidade">
+                                <option value="História">
+                            </datalist>
+                        </fieldset>
+                    </div>
+
+                    <div class="py-2">
+                        <legend for="plataforma">Em qual plataforma você joga?</legend>
+                        <select id="plataforma" name="plataforma" style="color: black;">
+                            <option value="ps3">Playstation 3</option>
+                            <option value="ps4">Playstation 4</option>
+                            <option value="ps5">Playstation 5</option>
+                            <option value="pc">Computador</option>
+                        </select>
+                    </div>
+
+                    <div class="py-2">
+                        <fieldset>
+                            <legend>Como conheceu o site:</legend>
+                            <input type="radio" id="amgs" name="conheceu" value="amigos" checked style="width:10%;">
+                            <label for="amgs" style="width:80%;display: inline-block;">Amigos</label>
+                            <input type="radio" id="aula" name="conheceu" value="aulas" style="width:10%;">
+                            <label for="aula" style="width:80%;display: inline-block;">Aulas</label>
+                            <input type="radio" id="out" name="conheceu" value="outros" style="width:10%;">
+                            <label for="out" style="width:80%;display: inline-block;">Outros</label>
+                        </fieldset>
+                    </div>
+
+                    <div class="py-2">
+                        <legend for="assunto">Me avise sobre...</legend>
+                        <select id="assunto" name="assunto" style="color: black;">
+                            <option value="jogos">Jogos novos</option>
+                            <option value="site">Atualizações no site</option>
+                            <option value="serie">Notícias sobre a série</option>
+                        </select>
+                    </div>
+
+                    <div class="py-2">
+                        <legend for="mensagem">Deixe um recado!</legend>
+                        <textarea id="mensagem" name="mensagem" rows="4" placeholder="Escreva sua mensagem aqui..."
+                            style="color: black;"></textarea>
+                    </div>
+
+
+                    <button type="submit">Enviar</button>
+                </section>
+            </form>
+
+        </div>
+
+
+    </main>
+
+    <footer class="py-5">
+        <p class="text-center p-2">
+            Projeto de PW - Professores Luiz e Anderson
+        </p>
+        <p class="text-center p-2">Por Kaique Andrade e Samuel Camargo</p>
+    </footer>
+
+</body>
+
+<!-- Bootstrap JavaScript-->
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/extra.js"></script>
+
+</html>

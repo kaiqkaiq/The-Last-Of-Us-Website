@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dados | The Last Of Us</title>
+    <link rel="icon" type="image/x-icon" href="/img/logo-firefly.png">
+
+    <!-- Bootstrap CSS-->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <!-- CSS Geral-->
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/index.css">
+
+    <style>
+        div label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #007BFF;
+            color: white;
+        }
+
+        input {
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-sm" data-bs-theme="dark">
+            <div class="container-fluid">
+                <a class="navbar-brand pressgothic" href="index.html" style="font-size: xx-large;">THE LAST OF US
+                    WEBSITE</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navegacao"
+                    aria-controls="navegacao" aria-expanded="false">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navegacao">
+                    <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+                        <li class="nav-item dropdown"> <a class="nav-link dropdown-toggle" href="#"
+                                data-bs-toggle="dropdown" aria-expanded="false">Personagens</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="index.html#personagens">Personagens</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="joel.html">Joel</a></li>
+                                <li><a class="dropdown-item" href="ellie.html">Ellie</a></li>
+                                <li><a class="dropdown-item" href="abby.html">Abby</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"> <a class="nav-link" href="jogos.html">Jogos</a></li>
+                        <li class="nav-item"> <a class="nav-link" href="gameplay.html">Gameplay</a></li>
+                        <li class="nav-item"> <a class="nav-link" href="processocriativo.html">Processo Criativo</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="px-4 py-5 mb-2 text-center">
+            <h1 class="display-4 pressgothic">Confira seus dados</h1>
+        </div>
+
+        <div class="container my-2 p-4">
+            <dl>
+                <dt>Nome:</dt>
+                <dd id="nome"></dd>
+                <dt>Apelido:</dt>
+                <dd id="apelido"></dd>
+                <dt>Email:</dt>
+                <dd id="email"></dd>
+                <dt>Telefone:</dt>
+                <dd id="telefone"></dd>
+                <dt>Data de nascimento:</dt>
+                <dd id="datanasc"></dd>
+            </dl>
+            <a href="forms.html" class="btn btn-primary">Voltar para o formulário</a>
+        </div>
+
+        </div>
+
+
+    </main>
+
+    <footer class="py-5">
+        <p class="text-center p-2">
+            Projeto de PW - Professores Luiz e Anderson
+        </p>
+        <p class="text-center p-2">Por Kaique Andrade e Samuel Camargo</p>
+    </footer>
+
+</body>
+
+<script>
+    // Função para ler parâmetros da URL
+    function getParams() {
+        const params = new URLSearchParams(window.location.search);
+        return {
+            nome: params.get("nome"),
+            email: params.get("email"),
+            telefone: params.get("telefone"),
+            datanasc: params.get("nascimento")
+        };
+    }
+
+    // Recebe e exibe os dados
+    const dados = getParams();
+    document.getElementById("nome").textContent = (dados.nome || "Não informado");
+    document.getElementById("email").innerHTML = (dados.email || "Não informado");
+    document.getElementById("telefone").textContent = ("(" + dados.telefone.substring(0, 2) + ")" + dados.telefone.substring(2, 7)
+        + "-" + dados.telefone.substring(7, 11) || "Não informado");
+    var datana = new Date(dados.datanasc); // Objeto Date
+    const formatter = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' }); // Objeto formatter
+    document.getElementById("datanasc").innerHTML = (formatter.format(datana) || "Não informado"); // Usando ele para escrever na tela formatado
+</script>
+<!-- Bootstrap JavaScript-->
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/extra.js"></script>
+
+</html>
